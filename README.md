@@ -1,4 +1,4 @@
-Photo Sharing API
+<h1>Photo Sharing API</h1>
 
 A RESTful Photo Sharing API built to provide the backend for a social photo-sharing platform. The API enables users to register, authenticate, upload and manage photos, and interact with posts through a secure and scalable architecture.
 
