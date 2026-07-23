@@ -1,7 +1,10 @@
 const express=require('express');
+require('dotenv').config();
 const postRoutes=require("./src/routes/postRoutes");
 const logger=require("./src/middleware/logger");
 const errorHandle=require("./src/middleware/errorHandler");
+const connectDB = require("./src/config/db")
+connectDB();
 const app= express();
 
 // Inbuilt Middleware

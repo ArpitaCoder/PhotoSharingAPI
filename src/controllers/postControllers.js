@@ -1,47 +1,58 @@
 // CRUD operations
-
-let dummyPosts=[
-    {id: 1,caption:"First Photo"},
-    {id: 2,caption:"Sec pic Photo"}
-]
+const Post=require('../models/postModel')
 // Return all Posts
-const getPosts=(req,res)=>{
-    res.json(dummyPosts);
+const getPosts=async(req,res,next)=>{
+    try{
+        const posts=await Post.find();
+        res.json(posts);
+    }catch(err){
+        next(err);
+    }
 } 
 
 // Return a single Post
-const getPostById=(req,res)=>{
-    const id= req.perams.id;
-    const post = dummyPosts.find(p=>p.id===Number(req.params.id))
-    if(!post){
-        return res.json(404).json({message:"page not found"});
+const getPostById=async(req,res,next)=>{
+    try{
+        const post = Post.findById(res.params.id);
+        if(!post){
+            res.status(404);
+            throw new Error("Post is not Available")
+        }
+        res.json(post);
+    }catch(err){
+        next(err);
     }
-    res.json(post);
+    
 }
 // Create a Post
-const createPost=(req,res)=>{
-    const newPost={
-        id:dummyPosts.length+1,
-        caption: req.body.caption
+const createPost= async (req,res,next)=>{
+    try{
+        const posts=await Post.create({caption: req.body.caption});
+        res.status(201).json(newPost);
+    }catch(err){
+        next(err);
     }
-
-    dummyPosts.push(newPost)
-    res.status(201).json(newPost);
 }
 // Update a Post
 
-const updatePost=(req,res)=>{
-    const postIndex=dummyPosts.findIndex(p=>p.id===Number(req.params.id));
-    dummyPosts[postIndex].caption=req.body.caption;
-    res.json(dummyPosts[postIndex]);
+const updatePost=async(req,res,next)=>{
+    try{
+        const updatedPost=Post.findByIdAndUpdate(req.params.id,req.body,{new:true})
+        res.json(updatedPost)
+    }catch(err){
+        next(err);
+    }
 
 }
 // Delete a Post
 
-const deletePost=(req,res)=>{
-    const postIndex=dummyPosts.findIndex(p=>p.id===Number(req.params.id));
-    dummyPosts.splice(postIndex,1);
-    res.json({message:"Post deleted Successfully"})
+const deletePost=(req,res,next)=>{
+    try{
+        const deletePost=Post.findByIdAndDelete(req.params.id);
+        res.json({message:"Post deleted"});
+    }catch(err){
+        next(err);
+    }
 }
 
 module.exports={
